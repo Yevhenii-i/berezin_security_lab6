@@ -1,0 +1,9 @@
+<!doctype html>
+<title>Profile</title>
+<h2>Profile for {{ user.username }}</h2>
+<ul>
+    <li>Email: {{ user.email }}</li>
+    <li>Active: {{ user.is_active }}</li>
+    <li>Created: {{ user.created_at }}</li>
+</ul>
+<p><a href="{{ url_for('logout') }}">Logout</a></p>

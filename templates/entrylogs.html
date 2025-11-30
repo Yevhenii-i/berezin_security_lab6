@@ -1,0 +1,17 @@
+<!doctype html>
+<title>Login Attempts</title>
+<h2>Recent login attempts (last 200)</h2>
+<table border=1>
+<tr><th>Time</th><th>Email entered</th><th>Success</th><th>IP</th><th>User-Agent</th><th>Info</th></tr>
+{% for a in attempts %}
+<tr>
+    <td>{{ a.timestamp }}</td>
+    <td>{{ a.email_entered }}</td>
+    <td>{{ a.success }}</td>
+    <td>{{ a.ip }}</td>
+    <td>{{ a.user_agent }}</td>
+    <td>{{ a.info }}</td>
+</tr>
+{% endfor %}
+</table>
+<p><a href="{{ url_for('index') }}">Home</a></p>

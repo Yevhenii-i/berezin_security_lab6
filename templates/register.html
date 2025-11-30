@@ -1,0 +1,26 @@
+<!doctype html>
+<title>Register</title>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<h2>Register</h2>
+
+<form method="post">
+    {{ form.csrf_token }}
+    <p>Email: {{ form.email(size=40) }}</p>
+    <p>Username: {{ form.username(size=30) }}</p>
+    <p>Password: {{ form.password(size=30) }}</p>
+    <div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}"></div><br>
+    <p>{{ form.submit() }}</p>
+</form>
+
+
+
+<p><a href="{{ url_for('index') }}">Home</a></p>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <ul>
+        {% for cat,msg in messages %}
+            <li><strong>{{cat}}:</strong> {{msg}}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
